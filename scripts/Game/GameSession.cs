@@ -116,17 +116,17 @@ public sealed partial class GameSession : Node3D
         _arenaRoot = new Node3D { Name = "Arena" };
         AddChild(_arenaRoot);
 
-        // Infinite ground plane collider: cheap and always aligned with Y=0.
-        var floorBody = new StaticBody3D { Name = "FloorBody", CollisionLayer = LayerWorld, CollisionMask = 0 };
-        floorBody.AddChild(new CollisionShape3D { Shape = new WorldBoundaryShape3D() });
-        _arenaRoot.AddChild(floorBody);
-
+        // With a campaign level the terrain mesh + concave shape provide the ground
+        // (hills and valleys: no flat infinite plane). The arena keeps its flat plane.
         if (_level != null)
         {
             LevelBuilder.Build(_arenaRoot, _level, AddCollider);
         }
         else
         {
+            var floorBody = new StaticBody3D { Name = "FloorBody", CollisionLayer = LayerWorld, CollisionMask = 0 };
+            floorBody.AddChild(new CollisionShape3D { Shape = new WorldBoundaryShape3D() });
+            _arenaRoot.AddChild(floorBody);
             ArenaBuilder.Build(_arenaRoot, _arena, AddCollider);
         }
 
@@ -269,10 +269,9 @@ public sealed partial class GameSession : Node3D
             float side = (slot - 2) * 1.8f;
             // The follow target is behind the leader: back by 2.4m plus slot spacing.
             float distance = 2.4f + 1.6f * slot;
-            var position = new Vector3(
-                start.X + MathF.Sin(back) * distance + MathF.Cos(back) * side,
-                0f,
-                start.Z + MathF.Cos(back) * distance - MathF.Sin(back) * side);
+            float cx = start.X + MathF.Sin(back) * distance + MathF.Cos(back) * side;
+            float cz = start.Z + MathF.Cos(back) * distance - MathF.Sin(back) * side;
+            var position = new Vector3(cx, LevelBuilder.GroundHeight(_level, cx, cz), cz);
             SpawnCompanion(slot, position);
         }
     }
@@ -320,7 +319,9 @@ public sealed partial class GameSession : Node3D
                         // them around it on a small golden-angle ring (deterministic).
                         float angle = ringIndex * 2.399963f + (i % count) * 0.61f;
                         float radius = 1.2f + (ringIndex % 4) * 0.7f;
-                        point = points[index] + new Vector3(MathF.Cos(angle) * radius, 0f, MathF.Sin(angle) * radius);
+                        Vector3 basePoint = points[index];
+                        point = basePoint + new Vector3(MathF.Cos(angle) * radius, 0f, MathF.Sin(angle) * radius);
+                        point.Y = LevelBuilder.GroundHeight(_level, point.X, point.Z);
                     }
                 }
                 else
@@ -447,6 +448,7 @@ public sealed partial class GameSession : Node3D
         _frameDelta = dt;
         ApplyPlayerInput();
         Simulation.Tick(dt);
+        SnapEntitiesToGround();
         ApplyPlayerCollision();
         SyncVisuals();
     }
@@ -742,6 +744,32 @@ public sealed partial class GameSession : Node3D
         ref var ecsPos = ref World.Get<Position>(PlayerEntityId);
         ecsPos.X = corrected.X;
         ecsPos.Z = corrected.Z;
+        // The campaign terrain gives the player's altitude from the physics surface;
+        // other entities (companions, enemies) follow the height field below.
+        if (_level != null)
+        {
+            ecsPos.Y = corrected.Y;
+        }
+    }
+
+    /// <summary>Snaps every non-player character onto the campaign terrain height field.</summary>
+    private void SnapEntitiesToGround()
+    {
+        if (_level == null)
+        {
+            return;
+        }
+        Heightfield field = TerrainCache.Get(_level);
+        foreach (var (entity, _) in World.Query<Position>())
+        {
+            if (entity == PlayerEntityId)
+            {
+                continue;
+            }
+            ref var pos = ref World.Get<Position>(entity);
+            float ground = field.HeightAtWorld(pos.X, pos.Z);
+            pos.Y = ground;
+        }
     }
 
     private void SyncVisuals()
@@ -815,7 +843,7 @@ public sealed partial class GameSession : Node3D
 
         var targetPos = World.Get<Position>(target);
         _targetRing.Visible = true;
-        _targetRing.GlobalPosition = new Vector3(targetPos.X, 0.05f, targetPos.Z);
+        _targetRing.GlobalPosition = new Vector3(targetPos.X, LevelBuilder.GroundHeight(_level, targetPos.X, targetPos.Z) + 0.05f, targetPos.Z);
         _targetRing.Rotation = Vector3.Zero;
     }
 

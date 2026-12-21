@@ -21,10 +21,11 @@
 - **Projectiles** : trait pour l'arc, orbe pour les sorts, impact à l'arrivée (dégâts, étincelles, son) ; pas de projectile en mêlée.
 
 ### Carte
+- **Carte 3D en relief** : champ de hauteurs `Heightfield`/`TerrainGenerator` (bruit de valeur déterministe, ~26 tuiles de maille, ±3,8 m) — bosses et vallées ; chemins, ponts et rivière adoucis en rampes ; maillage triangulaire vertex-coloré (normales lissées) + collision concave exacte ; joueur et entités suivent la hauteur du sol (`SnapEntitiesToGround`, `ApplyPlayerCollision`) ; props, arbres, clôtures et spawns posés à l'altitude du terrain. `data/level.json` peut fournir un `heightMap` explicite (`(width+1)×(height+1)`) au lieu du procédural (`terrainScale`, `terrainAmplitude`). Vue : `docs/terrain_overview.png`.
 - **Grande carte** : `192 × 144` tuiles (27 648, soit 16× l'ancienne `48 × 36`) — rivière sinueuse avec 3 ponts, route principale et avenues, 13 forêts, champs, 4 villages, 48 spawns, 6 vagues. L'ancienne carte est sauvegardée (`data/level_small_backup.json`).
 
 ### Tests
-- 50 tests Core + 17 scènes headless (`Smoke`, `PartyPanel`, `Dash`, `MovementInput`, `Inventory`, `CameraLag`, `Rig`, `ClipCheck`, `EnemyVisual`, `UpperAttack`, `AnimPlay`, `Projectile`, `PartyStyle`, `UpperAttackVis`, `WeaponTrail`, `DashAnim`, `FootSync`), tous verts.
+- 60 tests Core + 21 scènes headless (`Smoke`, `PartyPanel`, `Dash`, `MovementInput`, `Inventory`, `CameraLag`, `Rig`, `ClipCheck`, `EnemyVisual`, `UpperAttack`, `AnimPlay`, `Projectile`, `PartyStyle`, `UpperAttackVis`, `WeaponTrail`, `DashAnim`, `FootSync`), tous verts.
 
 ### Outil de réglage (standalone)
 - **AnimationTuner** (`scenes/AnimationTuner.tscn`, lanceur `tuner.cmd`) : fenêtre indépendante du jeu avec un héros, un ennemi factice (`F1`/`F2` crawler/brute), une grille au sol et la caméra libre. `1`/`2`/`3`/`4` changent de classe comme en jeu, clic gauche = attaque vers l'ennemi (projectile/orbe lancé pour distance/magie/nature), `Q`/`E` tournent la caméra, molette = zoom, `W`/`S` = distance de l'ennemi, `A`/`D` = angle.

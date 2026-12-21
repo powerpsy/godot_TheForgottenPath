@@ -28,6 +28,13 @@ public sealed class LevelDefinition
     [JsonPropertyName("waves")] public List<List<string>> Waves { get; set; } = new();
     /// <summary>Tile character -> model base name in assets/models/nature.</summary>
     [JsonPropertyName("tiles")] public List<TileMapping> Tiles { get; set; } = new();
+    /// <summary>Explicit terrain height per grid vertex (row-major, (width+1) x (height+1) values).
+    /// When absent the terrain is generated procedurally (see <see cref="TerrainGenerator"/>).</summary>
+    [JsonPropertyName("heightMap")] public List<float>? HeightMap { get; set; }
+    /// <summary>Procedural terrain: horizontal noise scale (higher = more hills).</summary>
+    [JsonPropertyName("terrainScale")] public float TerrainScale { get; set; } = 1f;
+    /// <summary>Procedural terrain: maximum hill height in metres.</summary>
+    [JsonPropertyName("terrainAmplitude")] public float TerrainAmplitude { get; set; } = TerrainGenerator.Amplitude;
 
     public int Width => Grid.Count == 0 ? 0 : Grid[0].Length;
     public int Height => Grid.Count;

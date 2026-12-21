@@ -66,7 +66,7 @@ godot_TheForgottenPath/
   scripts/Game/                 couche Godot : Main, GameSession, EntityVisual, CameraRig, Hud
   scripts/Input/                bindings clavier physiques (AZERTY-safe) définis en code
   data/content.json             monstres, courbes d'XP/dégâts, arène
-  data/level.json               carte campagne (grille 48x36, tuiles, props, spawns, vagues)
+  data/level.json               carte campagne (grille 192x144, tuiles, props, spawns, vagues, terrain 3D procédural ou heightMap)
 ../tests/Core.Tests/            runner de tests (hors arbre Godot, voir ARCHITECTURE.md)
 ```
 
