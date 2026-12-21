@@ -5,7 +5,7 @@ using Godot;
 namespace ArannaLike;
 
 /// <summary>
-/// Third-person orbiting camera, Dungeon Siege-ish: high angle, follows the
+/// Third-person orbiting camera, high-angle party-RPG: high angle, follows the
 /// player, Q/E to orbit, mouse wheel to zoom, pitch clamped so the view stays readable.
 /// </summary>
 public sealed partial class CameraRig : Node3D

@@ -5,7 +5,7 @@ namespace ArannaLike.Core;
 
 /// <summary>
 /// Companion follow AI: party members keep formation behind the leader and
-/// only fight when the leader engages (party sticks together, Dungeon Siege-style).
+/// only fight when the leader engages (party sticks together, party-RPG style).
 /// </summary>
 public sealed class PartyFollowSystem : ISystem
 {

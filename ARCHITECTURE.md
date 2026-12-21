@@ -46,7 +46,7 @@ rien à compiler.
 
 ## Tests
 
-`../tests/Core.Tests` référence les sources Core via `<Compile Include="../../DungeonSiege/scripts/Core/**/*.cs">`
+`../tests/Core.Tests` référence les sources Core via `<Compile Include="../../godot_TheForgottenPath/scripts/Core/**/*.cs">`
 et tourne en console pure (`dotnet run`, cible `net11.0`). Il vit **hors** de l'arbre Godot car le SDK Godot
 compile `**/*.cs` depuis la racine du projet : des tests imbriqués seraient compilés deux fois.
 

@@ -2,7 +2,7 @@
 
 Squelette de jeu **original** inspiré du genre action-RPG à groupe (caméra haute, combat
 temps réel automatique, compagnons qui suivent). Aucun asset, texte, monstre ou lieu de
-Dungeon Siege n'est utilisé ni copié : tout le contenu du jeu est défini dans `data/content.json`
+Aucun contenu d'un autre jeu n'est utilisé ni copié : tout le contenu du jeu est défini dans `data/content.json`
 et doit rester… original.
 
 État actuel : **squelette M0** — boucle jouable (déplacement caméra-relative, caméra orbitale,
@@ -17,7 +17,7 @@ ciblage, combat, XP, compagnon qui suit, HUD), architecture ECS testée.
 ## Lancer
 
 ```powershell
-cd S:\Deepseek\DungeonSiege
+cd S:\Deepseek\godot_TheForgottenPath
 & 'C:\Program Files\dotnet\dotnet.exe' build ArannaLike.csproj -nologo
 S:\Deepseek\tools\godot-mono\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64_console.exe --path .
 & 'C:\Program Files\dotnet\dotnet.exe' run --project S:\Deepseek\tests\Core.Tests\Core.Tests.csproj --nologo  # 34 tests du cœur (sans Godot)
@@ -26,7 +26,7 @@ S:\Deepseek\tools\godot-mono\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono
 Puis ouvrir le projet avec l'éditeur Godot .NET et F5.
 
 ```powershell
-& "<Godot mono>\Godot_v4.7.2-stable_mono_win64.exe" --path S:\Deepseek\DungeonSiege
+& "<Godot mono>\Godot_v4.7.2-stable_mono_win64.exe" --path S:\Deepseek\godot_TheForgottenPath
 ```
 
 Smoke test headless (vérifie contenu + simulation sans rendu) :
@@ -58,7 +58,7 @@ plus en plus, avec des brutes à partir de la 2). Mort = R pour recommencer.
 ## Structure
 
 ```
-DungeonSiege/
+godot_TheForgottenPath/
   project.godot, ArannaLike.csproj, ArannaLike.sln
   scenes/Main.tscn              scène jouable (Main.cs)
   scenes/SmokeTest.tscn         test headless
@@ -78,6 +78,6 @@ DungeonSiege/
 
 ## Légal
 
-Ce projet ne doit **jamais** contenir : code source ou données extraites de Dungeon Siege,
+Ce projet ne doit **jamais** contenir : code source ou données extraites d'un autre jeu,
 assets du jeu original, ni le code d'un projet communautaire (GPL, clean-room ou non)
 copié dans le dépôt. Voir ROADMAP.md § Légal.

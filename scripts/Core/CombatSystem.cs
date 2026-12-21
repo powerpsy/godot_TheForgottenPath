@@ -175,7 +175,7 @@ public sealed class CombatSystem : ISystem
             return;
         }
 
-        // Party XP: every party member gains the experience (Dungeon Siege style party progression).
+        // Party XP: every party member gains the experience (party-RPG style party progression).
         foreach (var (member, _) in world.Query<PartyMember>())
         {
             if (!world.Has<Progression>(member) || (world.Has<Health>(member) && world.Get<Health>(member).Dead))

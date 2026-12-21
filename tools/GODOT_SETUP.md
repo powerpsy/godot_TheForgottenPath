@@ -25,10 +25,10 @@ The standard build (`S:\Godot_v4.8-stable_win64.exe`) has no C# module: it refus
 ## Build and run
 
 ```powershell
-cd S:\Deepseek\DungeonSiege
+cd S:\Deepseek\godot_TheForgottenPath
 & 'C:\Program Files\dotnet\dotnet.exe' build ArannaLike.csproj -nologo
 & 'S:\Deepseek\tools\godot-mono\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64_console.exe' `
-  --path S:\Deepseek\DungeonSiege
+  --path S:\Deepseek\godot_TheForgottenPath
 ```
 
 Tests (34, no Godot needed):
@@ -41,7 +41,7 @@ Headless smoke test (content + simulation, no rendering):
 
 ```powershell
 & 'S:\Deepseek\tools\godot-mono\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64_console.exe' `
-  --headless --path S:\Deepseek\DungeonSiege res://scenes/SmokeTest.tscn --quit-after 1200
+  --headless --path S:\Deepseek\godot_TheForgottenPath res://scenes/SmokeTest.tscn --quit-after 1200
 ```
 
 ### In restricted sessions
@@ -65,7 +65,7 @@ restricted profile; they do not affect gameplay.
 ### Asset reimport after adding .glb files
 
 ```powershell
-& <godot-mono-console.exe> --headless --path S:\Deepseek\DungeonSiege --import
+& <godot-mono-console.exe> --headless --path S:\Deepseek\godot_TheForgottenPath --import
 ```
 
 If a Kenney GLB imports without textures, delete its `.glb.import` + `.godot/imported/<name>*`
