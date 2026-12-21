@@ -1,0 +1,26 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+
+# .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Tests
+TestResults/
+coverage*.xml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

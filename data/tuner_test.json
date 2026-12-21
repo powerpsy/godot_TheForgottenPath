@@ -1,0 +1,38 @@
+{
+  "staff": {
+    "length": 1.33,
+    "rotX": 75,
+    "rotY": 10,
+    "rotZ": -5,
+    "grip": 0.3,
+    "offsetX": 0.05,
+    "offsetY": -0.02,
+    "offsetZ": 0.1
+  },
+  "bow": {
+    "length": 1.45,
+    "rotX": 90,
+    "rotY": 0,
+    "rotZ": 0,
+    "grip": 0.55,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0
+  },
+  "blade": {
+    "length": 1.35,
+    "rotX": 90,
+    "rotY": 0,
+    "rotZ": 0,
+    "grip": 0.18,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0
+  },
+  "attackLockout": 0.6,
+  "enemy": {
+    "monster": "mire_crawler",
+    "distance": 4.5,
+    "angle": 30
+  }
+}
