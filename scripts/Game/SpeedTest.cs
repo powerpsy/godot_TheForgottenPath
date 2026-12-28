@@ -4,7 +4,7 @@ using Godot;
 namespace ArannaLike;
 
 /// <summary>
-/// Game speed toggle (`§`): the key cycles normal / +25 / +50 / +75 / +100 %, drives
+/// Game speed toggle (`§`): the key cycles x1 -> x2 -> x3 -> x1, drives
 /// Engine.TimeScale (which scales every delta: simulation, animations, effects) and the
 /// HUD shows the current speed. Also checks the process clock really accelerates.
 /// </summary>
@@ -41,16 +41,15 @@ public partial class SpeedTest : Node
                 break;
             case 1:
                 SendSection();
-                Check("§ -> +25 %", Mathf.IsEqualApprox((float)Engine.TimeScale, 1.25f));
-                SendSection();
-                Check("§ -> +50 %", Mathf.IsEqualApprox((float)Engine.TimeScale, 1.5f));
-                SendSection();
-                Check("§ -> +75 %", Mathf.IsEqualApprox((float)Engine.TimeScale, 1.75f));
-                SendSection();
-                Check("§ -> +100 %", Mathf.IsEqualApprox((float)Engine.TimeScale, 2f));
+                Check("§ -> x2", Mathf.IsEqualApprox((float)Engine.TimeScale, 2f));
                 Check("store factor x2", Mathf.IsEqualApprox(GameSpeedStore.Factor, 2f));
+                Check("label x2", GameSpeedStore.Speed.Label == "x2");
                 SendSection();
-                Check("§ wraps back to normal", Mathf.IsEqualApprox((float)Engine.TimeScale, 1f));
+                Check("§ -> x3", Mathf.IsEqualApprox((float)Engine.TimeScale, 3f));
+                Check("label x3", GameSpeedStore.Speed.Label == "x3");
+                SendSection();
+                Check("§ wraps back to x1", Mathf.IsEqualApprox((float)Engine.TimeScale, 1f));
+                Check("label x1", GameSpeedStore.Speed.Label == "x1");
                 _phase = 2;
                 _frames = 0;
                 _normalSum = 0f;

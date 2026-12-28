@@ -157,7 +157,7 @@ public sealed partial class Main : Node3D
                 return;
             }
             // § (physical key left of 1 on QWERTZ; Key.Section on French layouts, also the
-            // position key Quoteleft) cycles the game speed: normal, +25, +50, +75, +100 %.
+            // position key Quoteleft) cycles the game speed: x1 -> x2 -> x3 -> x1.
             Key speedKey = key.PhysicalKeycode != Key.None ? key.PhysicalKeycode : key.Keycode;
             if (speedKey == Key.Section || key.Keycode == Key.Section || speedKey == Key.Quoteleft)
             {

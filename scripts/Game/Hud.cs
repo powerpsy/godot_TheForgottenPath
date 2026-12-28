@@ -71,7 +71,7 @@ public sealed partial class Hud : CanvasLayer
         _help = new Label
         {
             Name = "Help",
-            Text = "ZQSD/WASD move · SPACE dash · Q/E orbit · +/- zoom · wheel zoom\nTAB inventory/pause (ESC close) · Left-click an enemy to lock · R restart\n1/2/3/4 party: melee · ranged · mage · nature · § speed x1 → x2",
+            Text = "ZQSD/WASD move · SPACE dash · Q/E orbit · +/- zoom · wheel zoom\nTAB inventory/pause (ESC close) · Left-click an enemy to lock · R restart\n1/2/3/4 party: melee · ranged · mage · nature · § speed x1 → x3",
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
         };
         vbox.AddChild(_help);
@@ -132,7 +132,7 @@ public sealed partial class Hud : CanvasLayer
         }
         _status.Text = text;
         _wave.Text = $"Wave {_session.Wave}" + (inCombat ? "   ·   IN COMBAT" : "")
-                     + $"   ·   Speed {GameSpeedStore.Speed.Label} ({GameSpeed.PercentLabel(GameSpeedStore.Factor)})";
+                     + $"   ·   Speed {GameSpeedStore.Speed.Label}";
         float dashCooldown = _session.PlayerDashCooldown;
         _dash.Text = dashCooldown <= 0f
             ? "Dash: READY (SPACE)"

@@ -4,28 +4,27 @@ using System.Globalization;
 namespace ArannaLike.Core;
 
 /// <summary>
-/// Global game-speed selector driven by the `§` key: cycled through the +0 / +25 / +50 /
-/// +75 / +100 % steps. Pure logic so it can be unit-tested without Godot; the presentation
-/// layer applies <see cref="GameSpeedStore.Current"/> to the simulation, the animations
-/// and the visual effects.
+/// Global game-speed selector driven by the `§` key: cycles x1 -> x2 -> x3 -> x1.
+/// Pure logic so it can be unit-tested without Godot; the presentation layer applies
+/// <see cref="GameSpeed.Factor"/> to Engine.TimeScale (simulation, animations, effects).
 /// </summary>
 public sealed class GameSpeed
 {
     /// <summary>Available speed multipliers, in cycle order.</summary>
-    public static readonly float[] Multipliers = { 1f, 1.25f, 1.5f, 1.75f, 2f };
+    public static readonly float[] Multipliers = { 1f, 2f, 3f };
 
     private int _index;
 
-    /// <summary>Current speed multiplier (1 = normal, 2 = +100 %).</summary>
+    /// <summary>Current speed multiplier (1 = normal, 2 = x2, 3 = x3).</summary>
     public float Factor => Multipliers[_index];
 
     /// <summary>Current index in <see cref="Multipliers"/> (0 = normal).</summary>
     public int Index => _index;
 
-    /// <summary>Human label, e.g. "x1.00".</summary>
-    public string Label => string.Create(CultureInfo.InvariantCulture, $"x{Multipliers[_index]:0.00}");
+    /// <summary>Human label, e.g. "x1", "x2", "x3".</summary>
+    public string Label => string.Create(CultureInfo.InvariantCulture, $"x{Multipliers[_index]:0.##}");
 
-    /// <summary>Advances to the next speed step, wrapping back to normal after +100 %.</summary>
+    /// <summary>Advances to the next speed step, wrapping back to x1 after x3.</summary>
     public float Next()
     {
         _index = (_index + 1) % Multipliers.Length;
@@ -33,13 +32,6 @@ public sealed class GameSpeed
     }
 
     public void Reset() => _index = 0;
-
-    /// <summary>Formats a speed multiplier as a percentage increase ("+25 %", "+100 %").</summary>
-    public static string PercentLabel(float factor)
-    {
-        int percent = (int)MathF.Round((factor - 1f) * 100f);
-        return percent <= 0 ? "normal" : $"+{percent} %";
-    }
 }
 
 /// <summary>Process-wide current game speed (set by Main on the § key).</summary>
