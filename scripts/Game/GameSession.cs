@@ -740,18 +740,23 @@ public sealed partial class GameSession : Node3D
             return;
         }
 
-        _playerBody.GlobalPosition = new Vector3(pos.X, pos.Y, pos.Z);
+        // On the campaign terrain the height field is the authoritative ground altitude:
+        // place the body on the ground at its new XZ before resolving collisions. A dash
+        // can move many metres in one frame, so keeping the previous Y would leave the
+        // body hovering (MoveAndSlide with no vertical velocity does not snap to the ground).
+        float groundY = _level != null ? LevelBuilder.GroundHeight(_level, pos.X, pos.Z) : pos.Y;
+        _playerBody.GlobalPosition = new Vector3(pos.X, groundY, pos.Z);
         _playerBody.MoveAndSlide();
         var corrected = _playerBody.GlobalPosition;
 
         ref var ecsPos = ref World.Get<Position>(PlayerEntityId);
         ecsPos.X = corrected.X;
         ecsPos.Z = corrected.Z;
-        // The campaign terrain gives the player's altitude from the physics surface;
-        // other entities (companions, enemies) follow the height field below.
+        // The campaign terrain gives the player's altitude from the height field, also
+        // after a dash across a slope (never the stale altitude of the previous frame).
         if (_level != null)
         {
-            ecsPos.Y = corrected.Y;
+            ecsPos.Y = LevelBuilder.GroundHeight(_level, ecsPos.X, ecsPos.Z);
         }
     }
 
