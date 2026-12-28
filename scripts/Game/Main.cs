@@ -24,6 +24,8 @@ public sealed partial class Main : Node3D
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Inherit;
+        Engine.TimeScale = 1.0;
+        GameSpeedStore.Speed.Reset();
 
         _input = new KeyboardInput { Name = "KeyboardInput" };
         AddChild(_input);
@@ -151,6 +153,18 @@ public sealed partial class Main : Node3D
             if ((key.PhysicalKeycode == Key.Escape || key.Keycode == Key.Escape) && _session != null && _session.Paused)
             {
                 TogglePause();
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+            // § (physical key left of 1 on QWERTZ; Key.Section on French layouts, also the
+            // position key Quoteleft) cycles the game speed: normal, +25, +50, +75, +100 %.
+            Key speedKey = key.PhysicalKeycode != Key.None ? key.PhysicalKeycode : key.Keycode;
+            if (speedKey == Key.Section || key.Keycode == Key.Section || speedKey == Key.Quoteleft)
+            {
+                float factor = GameSpeedStore.Speed.Next();
+                // Godot scales every delta with Engine.TimeScale: simulation, animations,
+                // projectiles and camera all speed up together (audio stays at normal rate).
+                Engine.TimeScale = factor;
                 GetViewport().SetInputAsHandled();
                 return;
             }

@@ -445,6 +445,9 @@ public sealed partial class GameSession : Node3D
     /// </summary>
     public void Advance(float dt)
     {
+        // The global game speed (`§` key) is applied with Engine.TimeScale in Main: Godot
+        // then scales every delta (simulation tick, animations, visual effects, camera),
+        // so movement, attacks, cooldowns and clips accelerate together.
         _frameDelta = dt;
         ApplyPlayerInput();
         Simulation.Tick(dt);
