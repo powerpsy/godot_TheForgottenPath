@@ -6,8 +6,8 @@ tracks (Coeur = like, Pouce en bas = dislike) and let the pool refresh itself:
   * on exit, disliked tracks are deleted and new CC0 tracks are searched online
     (OpenGameArt, long tracks first) until the folder holds about 50 tracks.
 
-Audio playback: pygame-ce (SDL_mixer). The launcher (jukebox.cmd) creates a local
-.venv and installs pygame-ce automatically on first run.
+Audio playback: pygame-ce (SDL_mixer), installed in the GLOBAL Python 3 (py -m pip install
+pygame-ce). The launcher (jukebox.cmd) runs it with the global pythonw; no virtual environment.
 """
 from __future__ import annotations
 

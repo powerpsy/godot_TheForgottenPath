@@ -7,10 +7,11 @@ voter pour chaque piste et laisser la bibliothèque se renouveler toute seule.
 
 Double-cliquer sur **`jukebox.cmd`** à la racine du projet (ou `jukebox\jukebox.cmd`).
 
-- Au premier lancement, le script crée un environnement Python local `jukebox\.venv` et
-  installe **pygame-ce** (lecture OGG/MP3/WAV). Il faut Python 3 installé (`py` dans le PATH)
-  et Internet pour cette installation unique.
-- Au démarrage suivant, l'application s'ouvre directement.
+- Le script utilise l'installation **Python 3 globale** (`py -3` / `pythonw`) avec
+  **pygame-ce** (lecture OGG/MP3/WAV) installé globalement :
+  `py -m pip install pygame-ce`. Aucun environnement virtuel n'est créé par le projet ;
+  si `pygame-ce` manque, le lanceur l'installe une fois dans le Python global.
+- L'application s'ouvre ensuite directement (sans console, via `pythonw`).
 
 ## Utilisation
 

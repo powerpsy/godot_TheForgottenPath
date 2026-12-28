@@ -26,7 +26,6 @@ Thumbs.db
 *.bak
 
 # Jukebox (application locale)
-jukebox/.venv/
 jukebox/__pycache__/
 jukebox/_uitest/
 jukebox/jbfetch*/

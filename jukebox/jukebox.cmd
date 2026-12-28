@@ -1,24 +1,19 @@
 @echo off
 setlocal
-REM The Forgotten Path - Jukebox (bibliotheque musicale du jeu)
-REM Premier lancement : cree un environnement Python local (jukebox\.venv) et installe pygame-ce (lecture OGG/MP3).
+REM The Forgotten Path - Jukebox (music library of the game).
+REM Runs with the GLOBAL Python 3 install (py -3 / pythonw) and the global pygame-ce
+REM package (pip install pygame-ce). No virtual environment is created by the project.
 set "HERE=%~dp0"
-set "VENV=%HERE%.venv"
-if not exist "%VENV%\Scripts\python.exe" (
-    echo [jukebox] Premier lancement : creation de l'environnement Python...
-    py -3 -m venv "%VENV%"
+py -3 -c "import pygame" >nul 2>nul
+if errorlevel 1 (
+    echo [jukebox] Installing pygame-ce ^(OGG/MP3 playback^) in the global Python...
+    py -3 -m pip install --quiet --disable-pip-version-check pygame-ce
     if errorlevel 1 (
-        echo [jukebox] Python 3 introuvable. Installez Python 3 depuis https://www.python.org/downloads/
-        pause
-        exit /b 1
-    )
-    "%VENV%\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check pygame-ce
-    if errorlevel 1 (
-        echo [jukebox] Installation de pygame-ce impossible (verifiez la connexion Internet).
+        echo [jukebox] Could not install pygame-ce. Check Python 3 and the Internet connection.
         pause
         exit /b 1
     )
 )
-REM -B : pas de fichiers __pycache__ dans le depot.
-start "" "%VENV%\Scripts\python.exe" -B "%HERE%jukebox.py"
+REM pythonw = no console window; -B = no __pycache__ files in the repository.
+start "" pythonw -B "%HERE%jukebox.py"
 endlocal
