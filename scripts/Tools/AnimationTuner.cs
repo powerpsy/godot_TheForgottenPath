@@ -248,14 +248,14 @@ public sealed partial class AnimationTuner : Node3D
     public override void _Process(double delta)
     {
         float dt = (float)delta;
-        // Q / E camera orbit.
+        // Q / E camera orbit (same reversed direction as the game's CameraRig).
         if (Input.IsKeyPressed(Key.Q))
         {
-            _cameraYaw += 1.8f * dt;
+            _cameraYaw -= 1.8f * dt;
         }
         if (Input.IsKeyPressed(Key.E))
         {
-            _cameraYaw -= 1.8f * dt;
+            _cameraYaw += 1.8f * dt;
         }
         UpdateCamera(dt);
 

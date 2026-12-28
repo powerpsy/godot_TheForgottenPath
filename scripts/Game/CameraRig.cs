@@ -70,8 +70,9 @@ public sealed partial class CameraRig : Node3D
         float dt = (float)delta;
 
         float rotateInput = 0f;
-        if (Keyboard != null && Keyboard.CameraLeft) rotateInput -= 1f;
-        if (Keyboard != null && Keyboard.CameraRight) rotateInput += 1f;
+        // Q/E reversed: Q orbits the camera one way (yaw increases), E the other way.
+        if (Keyboard != null && Keyboard.CameraLeft) rotateInput += 1f;
+        if (Keyboard != null && Keyboard.CameraRight) rotateInput -= 1f;
         _yaw += rotateInput * 1.8f * dt;
 
         if (Keyboard != null && Keyboard.ZoomIn)
