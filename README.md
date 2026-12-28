@@ -75,6 +75,7 @@ godot_TheForgottenPath/
 - [ARCHITECTURE.md](ARCHITECTURE.md) — design ECS, règles, conventions pour l'IA.
 - [ROADMAP.md](ROADMAP.md) — jalons jusqu'à 2027 et ce qui reste à faire.
 - [tools/GODOT_SETUP.md](tools/GODOT_SETUP.md) — installation Godot .NET sur cette machine.
+- [jukebox/README.md](jukebox/README.md) — Jukebox Windows (`jukebox.cmd`) : écouter les musiques du jeu, voter ♥ / 👎, renouvellement automatique de la playlist (CC0, OpenGameArt).
 
 ## Légal
 

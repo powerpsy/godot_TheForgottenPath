@@ -24,3 +24,12 @@ coverage*.xml
 Thumbs.db
 *.tmp
 *.bak
+
+# Jukebox (application locale)
+jukebox/.venv/
+jukebox/__pycache__/
+jukebox/_uitest/
+jukebox/jbfetch*/
+jukebox/jb_stage_*/
+.__pycache__/
+assets/audio/jb_stage_*/
